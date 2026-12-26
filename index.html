@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; media-src 'self' file:">
+<title>Market Terminal</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<aside>
+  <h2>Активы</h2><div id="assets"></div>
+  <h2>Алерты</h2>
+  <form id="alertForm">
+    <select id="aAsset"></select>
+    <select id="aOp"><option>&gt;=</option><option>&lt;=</option><option value="cross">пересечение</option></select>
+    <input id="aValue" type="number" step="any" placeholder="Уровень" required>
+    <label><input type="checkbox" id="aRepeat"> повторять</label>
+    <button>Добавить алерт</button>
+  </form>
+  <div id="alerts"></div>
+  <label><input type="checkbox" id="popup"> окно поверх всех при алерте</label>
+  <label><input type="checkbox" id="autostart"> запускать с Windows</label>
+</aside>
+<main>
+  <nav>
+    <select id="mode"><option value="price">Цена</option><option value="compare">Сравнение, %</option><option value="ratio">Соотношение A / B</option></select>
+    <span id="presets"></span>
+    <input type="date" id="from"><input type="date" id="to">
+    <select id="type"><option value="line">Линия</option><option value="candlestick">Свечи</option></select>
+    <select id="ma"><option value="">Без средней</option><option>SMA</option><option>EMA</option></select>
+    <input id="period" type="number" min="2" value="20">
+  </nav>
+  <p id="status">Отметьте активы слева. Два клика по графику измеряют отрезок.</p>
+  <div id="chart"></div>
+  <div id="card" hidden></div>
+</main>
+<script src="vendor/echarts.min.js"></script><script src="renderer.js"></script>
+</body></html>

@@ -1,0 +1,13 @@
+{
+  "name": "market-terminal",
+  "version": "1.0.0",
+  "main": "main.js",
+  "scripts": { "start": "electron .", "dist": "electron-builder --win portable --x64" },
+  "devDependencies": { "electron": "^33.0.0", "electron-builder": "^25.0.0" },
+  "build": {
+    "appId": "local.market.terminal",
+    "productName": "MarketTerminal",
+    "files": ["**/*", "!dist/**"],
+    "win": { "target": [{ "target": "portable", "arch": ["x64"] }] }
+  }
+}
